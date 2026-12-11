@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { dueLabel, focusPlan, initialTasks, inView, localDate, parseTasks, priorities, statuses, STORAGE_KEY, views, type Task, type View } from './task-model';
 
@@ -125,7 +126,7 @@ export default function Home() {
   return <div className="workspace">
     <a className="skip-link" href="#workspace-main">Skip to dashboard</a>
     <aside className="sidebar" aria-label="Workspace navigation">
-      <a href="/" className="brand"><span className="logo"><Icon name="check" size={23}/></span><span>TaskFlow <small>AI</small><span className="brand-caption">YOUR WORKSPACE</span></span></a>
+      <Link href="/" className="brand"><span className="logo"><Icon name="check" size={23}/></span><span>TaskFlow <small>AI</small><span className="brand-caption">YOUR WORKSPACE</span></span></Link>
       <section aria-label="Task views" className="views"><p className="eyebrow">WORKSPACE</p>
         {views.map(item => <button key={item} className="view-button" aria-pressed={view === item} onClick={() => setView(item)}>
           <Icon name={viewIcons[item]}/><span>{item}</span><span className="nav-count">{tasks.filter(t => inView(t, item, today)).length}</span>
